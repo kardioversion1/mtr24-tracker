@@ -6,7 +6,7 @@ Handheld motion tracker built from an **HLK-LD2450 24 GHz radar** and a **4.0 in
 
 The 3D-printed case is on MakerWorld: **[ADD MAKERWORLD LINK]**
 
-**Full build plan (PDF):** [docs/build/MTR-24_Build_Plan.pdf](docs/build/MTR-24_Build_Plan.pdf): parts, printing, wiring diagram, assembly, flashing and setup.
+**Beginner build guide (PDF):** [docs/MTR-24_Build_Guide.pdf](docs/MTR-24_Build_Guide.pdf): parts, printing, wiring, assembly and setup in five steps.
 **Ready-to-flash firmware:** `firmware/` or the [Releases](https://github.com/kardioversion1/mtr24-tracker/releases) page.
 
 ![Styles and settings](docs/mtr24_screens.png)
@@ -35,28 +35,25 @@ Sound samples of each style are in `docs/sounds/` (`style_*.wav` = someone walki
 | HLK-LD2450 | 24 GHz mmWave radar, 3-target tracking |
 | 2 x 18650 Li-ion | in parallel, same model and charge level |
 | TP4056 USB-C module | the 6-pad version with protection (DW01A + 8205A chips) |
-| XL6009 DC-DC boost | set to **5.0 V** before connecting the radar |
 | 12 mm latching push switch | for power |
 | USB-C panel jack (2-wire) | charge port |
 | Speaker | 40 x 28 mm, 8 ohm, 1-2 W, 1.25 mm 2-pin plug |
-| 20 x M3 heat-set inserts | plus M3 screws: 8 x M3x12, 8 x M3x8, 4 x M3x6 |
+| 16 x M3 heat-set inserts (buy 20) | plus M3 screws: 8 x M3x12, 8 x M3x8, 4 x M3x6 |
 
 ## Wiring
 
 ```
 USB-C jack ──► TP4056  + / −   (input pads beside the module's own USB port)
 TP4056 B+ / B− ──► 18650 x2 in parallel
-TP4056 OUT+ ──► power switch ──┬──► display battery socket (+)
-                               └──► XL6009 IN+
-TP4056 OUT− ───────────────────┬──► display battery socket (−)
-                               └──► XL6009 IN−
-XL6009 OUT+ / OUT− (5.0 V) ──► LD2450 5V / GND
+TP4056 OUT+ ──► power switch ──► display battery socket (+)
+TP4056 OUT− ──────────────────► display battery socket (−)
+LD2450 5V / GND ──► display UART connector power / GND
 LD2450 TX ──► display UART connector RX0 (GPIO44)
 LD2450 RX ──► display UART connector TX0 (GPIO43)
 Speaker ──► display speaker socket
 ```
 
-- **Common ground:** every ground is shared through the battery negative. The radar's GND must connect to that ground.
+- **Radar power:** the radar runs off the display board through the same 4-pin UART connector as its data lines. No separate converter is needed.
 - **Charging:** the switch sits after the charger, so the cells charge even when the tracker is off. Charge with the tracker switched off.
 - **Radar mounting:** the radar mounts upright, with its long side horizontal, facing out through the front window.
 
