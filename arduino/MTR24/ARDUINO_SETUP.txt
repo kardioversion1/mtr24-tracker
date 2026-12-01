@@ -1,0 +1,50 @@
+MTR-24 in the Arduino IDE (2.x)
+================================
+
+ONE-TIME SETUP
+1. Board support: Tools > Board > Boards Manager > search "esp32"
+   > install "esp32 by Espressif Systems" (version 3.x).
+   If it doesn't show up: File > Preferences > Additional boards manager URLs, add
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+2. Library: Tools > Manage Libraries > search "LovyanGFX" > install "LovyanGFX by lovyan03".
+
+OPEN THE SKETCH
+File > Open > MTR24/MTR24.ino
+(Keep every file in the MTR24 folder together. The IDE shows them as tabs. setup() and loop() are in main.cpp.)
+
+TOOLS MENU SETTINGS (these matter)
+  Board ..................... ESP32S3 Dev Module
+  USB CDC On Boot ........... Enabled
+  USB Mode .................. Hardware CDC and JTAG
+  Flash Size ................ 16MB (128Mb)
+  Partition Scheme .......... 16M Flash (3MB APP/9.9MB FATFS)
+  PSRAM ..................... OPI PSRAM
+  Upload Mode ............... UART0 / Hardware CDC
+  Port ...................... the board's USB port
+
+Then click Upload (right arrow).
+If upload can't connect: hold BOOT, tap RESET, release BOOT, then upload again.
+If the board boot-loops after uploading: set PSRAM to "Disabled" and upload again.
+
+DEMO FIRST
+In config.h, change     #define DEMO_MODE 0     to     #define DEMO_MODE 1
+Upload. You get fake targets with no radar wired. Set it back to 0 for the real radar.
+
+SERIAL MONITOR
+Tools > Serial Monitor at 115200 baud. Shows screen size, PSRAM, audio codec and frames per second.
+
+USING IT
+  Tap the GEAR (bottom-left corner) or short-press BOOT to open SETTINGS:
+    style, colour, pulse/sweep, range, volume, sound on/off, brightness, mirror.
+  Settings are saved automatically when you tap DONE.
+  BOOT button outside the menu: hold 0.6-2 s = next style, hold >2 s = mute.
+
+COMMON FIXES (all in config.h)
+  Image upside down ............ LCD_ROTATION 1 -> 3
+  Colours look like a negative . LCD_INVERT false
+  Garbled picture .............. LCD_SPI_HZ 40000000
+  No sound ..................... AUDIO_SWAP_DATA 1
+  Targets move the wrong way ... SETTINGS > MIRROR L/R
+  Taps land in the wrong spot .. TOUCH_SWAP_XY / TOUCH_INVERT_X / TOUCH_INVERT_Y
+                                 (Serial Monitor prints raw and mapped touch points)
+  "RADAR LINK LOST" ............ radar TX/RX swapped, or no 5 V to the radar
